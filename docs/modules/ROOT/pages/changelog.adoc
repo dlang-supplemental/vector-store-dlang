@@ -1,0 +1,17 @@
+= Changelog
+:navtitle: Changelog
+:toclevels: 3
+
+Notable changes to the D-Vector Search library.
+
+== 2026-10-16
+
+Flat index and on-disk vectors.
+
+=== Flat cosine index
+
+* `FlatIndex` stores float32 rows, adds vectors, and returns the top cosine matches from `searchTopK`.
+* `cosineSimilarity` compares equal-length `float[]` values.
+* Save and load use the little-endian `HYBRIDVS` binary (float32 or sq8).
++
+See xref:changelog-details/2026-10-16 - flat-cosine-index.adoc[Detailed changelog].

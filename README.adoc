@@ -68,16 +68,16 @@ Create an index and add vectors:
 
 [source,d]
 ----
-import vector_store.index;
-auto index = new FlatIndex(512); // dimension size for CLIP
-index.add(embeddingVector, "image_001.jpg");
+import vector_store;
+auto index = FlatIndex(512); // dimension size
+index.add(embeddingVector);
 ----
 
 Query the index:
 
 [source,d]
 ----
-auto matches = index.search(queryVector, 5); // top 5
+auto matches = index.searchTopK(queryVector, 5); // top 5, cosine similarity
 ----
 
 === Persistence
@@ -85,14 +85,20 @@ auto matches = index.search(queryVector, 5); // top 5
 [source,d]
 ----
 index.save("my_index.bin");
-auto index = FlatIndex.load("my_index.bin");
+auto loaded = FlatIndex.load("my_index.bin");
 ----
+
+Files use the `HYBRIDVS` layout: magic, version (`1` float32 or `2` sq8), dimension, count, then rows. Pass `Storage.sq8` to quantize on save.
 
 === Technical specs
 
-* **Algorithms**: `FlatIndex` (O(N)); `IVFIndex` (O(sqrt(N))).
-* **Distance Metrics**: Cosine Similarity, Dot Product, Euclidean Distance.
-* **Optimizations**: AVX2/SIMD acceleration via `mir-algorithm`.
+* **Algorithms**: `FlatIndex` brute-force cosine search.
+* **Distance**: cosine similarity.
+* **Storage**: little-endian `HYBRIDVS` binary, float32 or scalar uint8 (sq8).
+
+== Changelog
+
+See link:docs/modules/ROOT/pages/changelog.adoc[changelog].
 
 ++++
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

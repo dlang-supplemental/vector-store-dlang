@@ -3,11 +3,8 @@
 	"authors": [
 		"Antigravity"
 	],
-	"description": "Pure D vector database for similarity search.",
+	"description": "Pure D flat vector index with cosine similarity and HYBRIDVS storage.",
 	"copyright": "Copyright © 2026, Antigravity",
 	"license": "MIT",
-	"dependencies": {
-		"mir-algorithm": "~>3.20.4"
-	},
 	"targetType": "library"
 }
