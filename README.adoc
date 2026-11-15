@@ -1,5 +1,6 @@
 ifndef::env-github[:icons: font]
-:toc: preamble
+:toc: macro
+:toc-title:
 :toclevels: 2
 :sectanchors:
 
@@ -34,6 +35,15 @@ D-Vector Search. Vector store and embedding utilities in D.
 link:https://dlang-supplemental.github.io/docs[Explore the docs] ·
 link:https://github.com/dlang-supplemental/vector-store-dlang/issues[Report Bug]
 endif::[]
+
+++++
+<details>
+<summary>Table of Contents</summary>
+++++
+toc::[]
+++++
+</details>
+++++
 
 == Installation
 

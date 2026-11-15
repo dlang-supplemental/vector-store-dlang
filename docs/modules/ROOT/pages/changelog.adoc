@@ -4,6 +4,13 @@
 
 Notable changes to the D-Vector Search library.
 
+== 2026-11-15
+
+=== README contents list
+
+* The README contents list now sits under the header inside the expander.
+* Detail: xref:changelog-details/2026-11-15 - readme-contents-list.adoc[README contents list].
+
 == 2026-10-16
 
 Flat index and on-disk vectors.
