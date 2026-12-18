@@ -1,0 +1,3 @@
+= Changelog
+
+Functional history lives in link:docs/modules/ROOT/pages/changelog.adoc[docs/modules/ROOT/pages/changelog.adoc] and is published at https://dlang-supplemental.github.io/docs/d-vector-search/changelog/[dlang-supplemental.github.io/docs/d-vector-search/changelog/^].
