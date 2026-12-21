@@ -1,0 +1,22 @@
+# Auto-notify aggregated Antora docs hub(s) when docs/ or design-system specs change.
+# Calls the canonical reusable workflow in antora-supplemental/.github.
+# Requires DOCS_DISPATCH_TOKEN (org-level for public repos; repo-level for private repos on GitHub Free).
+
+name: Notify docs hub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "antora.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    uses: antora-supplemental/.github/.github/workflows/docs-hub-source-dispatch.yml@main
+    secrets:
+      DOCS_DISPATCH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
